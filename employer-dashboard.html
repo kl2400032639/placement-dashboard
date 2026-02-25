@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>Employer Dashboard — PlaceTrack</title>
+    <link rel="stylesheet" href="styles/main.css" />
+    <link rel="stylesheet" href="styles/dashboard.css" />
+</head>
+
+<body>
+    <div id="toast"></div>
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <div class="brand-icon" style="background:linear-gradient(135deg,#06b6d4,#3b82f6)">🏢</div>
+                <div>
+                    <h2>PlaceTrack</h2><span>Employer Portal</span>
+                </div>
+            </div>
+            <div class="sidebar-user">
+                <div class="avatar" style="background:linear-gradient(135deg,#06b6d4,#3b82f6)" id="sidebarAvatar">TN
+                </div>
+                <div class="user-info">
+                    <div class="name" id="sidebarName">TechNova Solutions</div>
+                    <div class="role">Employer</div>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section">Overview</div>
+                <a href="#" class="active" data-section="overview"><span class="nav-icon">📊</span>Dashboard</a>
+                <div class="nav-section">Recruitment</div>
+                <a href="#" data-section="post-job"><span class="nav-icon">➕</span>Post a Job</a>
+                <a href="#" data-section="my-jobs"><span class="nav-icon">💼</span>My Job Listings</a>
+                <a href="#" data-section="applicants"><span class="nav-icon">👥</span>Applicants</a>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="#" id="logoutBtn"><span class="nav-icon">🚪</span>Logout</a>
+            </div>
+        </aside>
+
+        <!-- Main -->
+        <div class="main-content">
+            <div class="top-bar">
+                <div>
+                    <h1 id="pageTitle">Dashboard</h1>
+                    <div class="subtitle" id="pageSubtitle">Manage your recruitment pipeline</div>
+                </div>
+            </div>
+            <div class="page-content">
+
+                <!-- ── SECTION: Overview ── -->
+                <section id="sec-overview" class="fade-in">
+                    <div class="stats-grid" id="empStats"></div>
+                    <div class="section-header">
+                        <h2>Recent Applications</h2>
+                    </div>
+                    <div class="card">
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Candidate</th>
+                                        <th>Job Title</th>
+                                        <th>Applied On</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="recentAppsBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ── SECTION: Post Job ── -->
+                <section id="sec-post-job" class="hidden">
+                    <div class="section-header">
+                        <h2>Post a New Job</h2>
+                    </div>
+                    <div class="card" style="max-width:680px">
+                        <form id="postJobForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Job Title *</label>
+                                    <input type="text" id="jTitle" placeholder="e.g. Software Engineer" required />
+                                </div>
+                                <div class="form-group">
+                                    <label>Domain *</label>
+                                    <select id="jDomain">
+                                        <option value="Software">Software</option>
+                                        <option value="AI/ML">AI/ML</option>
+                                        <option value="Hardware">Hardware</option>
+                                        <option value="Embedded">Embedded</option>
+                                        <option value="Management">Management</option>
+                                        <option value="Finance">Finance</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-row mt-2">
+                                <div class="form-group">
+                                    <label>Package (LPA) *</label>
+                                    <input type="text" id="jPackage" placeholder="e.g. 18 LPA" required />
+                                </div>
+                                <div class="form-group">
+                                    <label>No. of Openings *</label>
+                                    <input type="number" id="jOpenings" min="1" value="1" required />
+                                </div>
+                            </div>
+                            <div class="form-row mt-2">
+                                <div class="form-group">
+                                    <label>Application Deadline *</label>
+                                    <input type="date" id="jDeadline" required />
+                                </div>
+                                <div class="form-group">
+                                    <label>Eligibility Criteria</label>
+                                    <input type="text" id="jEligibility" placeholder="e.g. CSE/IT, CGPA ≥ 7.5" />
+                                </div>
+                            </div>
+                            <div class="form-group mt-2">
+                                <label>Skills Required</label>
+                                <input type="text" id="jSkills"
+                                    placeholder="e.g. React, Node.js, AWS (comma-separated)" />
+                            </div>
+                            <div class="form-group mt-2">
+                                <label>Job Description *</label>
+                                <textarea id="jDesc" rows="4"
+                                    placeholder="Describe the role, responsibilities and expectations…"
+                                    required></textarea>
+                            </div>
+                            <div style="display:flex;gap:.75rem;margin-top:1.5rem">
+                                <button type="button" class="btn btn-secondary" id="resetJobForm">Reset</button>
+                                <button type="submit" class="btn btn-primary">Post Job 🚀</button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- ── SECTION: My Jobs ── -->
+                <section id="sec-my-jobs" class="hidden">
+                    <div class="section-header">
+                        <h2>My Job Listings</h2>
+                    </div>
+                    <div class="jobs-grid" id="myJobsList"></div>
+                </section>
+
+                <!-- ── SECTION: Applicants ── -->
+                <section id="sec-applicants" class="hidden">
+                    <div class="section-header">
+                        <h2>Applicants</h2>
+                        <div class="section-controls">
+                            <select id="jobFilter" style="width:200px">
+                                <option value="">All Jobs</option>
+                            </select>
+                            <select id="applicantStatusFilter" style="width:150px">
+                                <option value="">All Statuses</option>
+                                <option value="Pending">Pending</option>
+                                <option value="Shortlisted">Shortlisted</option>
+                                <option value="Placed">Placed</option>
+                                <option value="Rejected">Rejected</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Candidate</th>
+                                        <th>Job Applied</th>
+                                        <th>Applied On</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="applicantsTableBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <!-- Applicant Detail Modal -->
+    <div class="modal-bg" id="applicantModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Applicant Details</h3>
+                <button class="modal-close" id="closeApplicantModal">✕</button>
+            </div>
+            <div id="applicantDetails"></div>
+            <div style="display:flex;gap:.75rem;margin-top:1.5rem" id="applicantActions"></div>
+        </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/employer.js"></script>
+</body>
+
+</html>

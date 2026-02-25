@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>Admin Dashboard — PlaceTrack</title>
+    <link rel="stylesheet" href="styles/main.css" />
+    <link rel="stylesheet" href="styles/dashboard.css" />
+</head>
+
+<body>
+    <div id="toast"></div>
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <div class="brand-icon">⚙️</div>
+                <div>
+                    <h2>PlaceTrack</h2><span>Admin Panel</span>
+                </div>
+            </div>
+            <div class="sidebar-user">
+                <div class="avatar" style="background:linear-gradient(135deg,#f59e0b,#ef4444)">AU</div>
+                <div class="user-info">
+                    <div class="name">Admin User</div>
+                    <div class="role">Administrator</div>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section">Overview</div>
+                <a href="#" class="active" data-section="overview"><span class="nav-icon">📊</span>Dashboard</a>
+                <div class="nav-section">Management</div>
+                <a href="#" data-section="users"><span class="nav-icon">👥</span>User Management</a>
+                <a href="#" data-section="jobs"><span class="nav-icon">💼</span>Job Listings</a>
+                <a href="#" data-section="placements"><span class="nav-icon">🏆</span>Placements</a>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="#" id="logoutBtn"><span class="nav-icon">🚪</span>Logout</a>
+            </div>
+        </aside>
+
+        <!-- Main -->
+        <div class="main-content">
+            <div class="top-bar">
+                <div>
+                    <h1 id="pageTitle">Dashboard Overview</h1>
+                    <div class="subtitle" id="pageSubtitle">System-wide statistics and management</div>
+                </div>
+            </div>
+            <div class="page-content">
+
+                <!-- ── SECTION: Overview ── -->
+                <section id="sec-overview" class="fade-in">
+                    <div class="stats-grid" id="adminStats"></div>
+                    <div class="section-header">
+                        <h2>Recent Placements</h2>
+                    </div>
+                    <div class="card">
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Student</th>
+                                        <th>Company</th>
+                                        <th>Role</th>
+                                        <th>Package</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="recentPlacementsBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ── SECTION: Users ── -->
+                <section id="sec-users" class="hidden">
+                    <div class="section-header">
+                        <h2>User Management</h2>
+                        <div class="section-controls">
+                            <select id="roleFilter" style="width:140px">
+                                <option value="">All Roles</option>
+                                <option value="student">Students</option>
+                                <option value="employer">Employers</option>
+                                <option value="officer">Officers</option>
+                                <option value="admin">Admins</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Email</th>
+                                        <th>Role</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="usersTableBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ── SECTION: Jobs ── -->
+                <section id="sec-jobs" class="hidden">
+                    <div class="section-header">
+                        <h2>All Job Listings</h2>
+                    </div>
+                    <div class="card">
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Job Title</th>
+                                        <th>Company</th>
+                                        <th>Domain</th>
+                                        <th>Package</th>
+                                        <th>Openings</th>
+                                        <th>Deadline</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="jobsTableBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ── SECTION: Placements ── -->
+                <section id="sec-placements" class="hidden">
+                    <div class="section-header">
+                        <h2>All Applications</h2>
+                        <div class="section-controls">
+                            <select id="appStatusFilter" style="width:150px">
+                                <option value="">All Statuses</option>
+                                <option value="Pending">Pending</option>
+                                <option value="Shortlisted">Shortlisted</option>
+                                <option value="Placed">Placed</option>
+                                <option value="Rejected">Rejected</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Student</th>
+                                        <th>Company</th>
+                                        <th>Role</th>
+                                        <th>Applied On</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="placementsTableBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+
+</html>

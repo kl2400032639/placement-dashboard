@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PlaceTrack — Campus Placement Portal</title>
+  <meta name="description" content="Unified campus placement management system for students, employers, admins and placement officers." />
+  <link rel="stylesheet" href="styles/main.css" />
+  <style>
+    body { display: flex; align-items: center; justify-content: center; min-height: 100vh; overflow: hidden; }
+
+    /* ─── Background ── */
+    .hero-bg {
+      position: fixed; inset: 0; z-index: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% -20%, rgba(108,99,255,.35), transparent),
+                  radial-gradient(ellipse 60% 50% at 80% 80%, rgba(34,211,238,.15), transparent),
+                  var(--bg-primary);
+    }
+    .grid-overlay {
+      position: fixed; inset: 0; z-index: 0;
+      background-image: linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+    .orb {
+      position: fixed; border-radius: 50%; filter: blur(80px); z-index: 0; pointer-events: none;
+      animation: pulse 6s ease-in-out infinite;
+    }
+    .orb-1 { width: 400px; height: 400px; background: rgba(108,99,255,.15); top: -100px; left: -100px; }
+    .orb-2 { width: 300px; height: 300px; background: rgba(34,211,238,.1); bottom: -50px; right: -50px; animation-delay: 3s; }
+
+    /* ─── Login Card ── */
+    .login-wrapper {
+      position: relative; z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      width: min(940px, 97vw);
+      min-height: 580px;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-lg), 0 0 80px rgba(108,99,255,.15);
+      animation: fadeIn .6s ease;
+    }
+
+    /* ─── Left Promo Panel ── */
+    .promo-panel {
+      background: linear-gradient(145deg, #0d1030, #1a0d3a, #0d1a30);
+      padding: 3rem;
+      display: flex; flex-direction: column; justify-content: space-between;
+      position: relative; overflow: hidden;
+    }
+    .promo-panel::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 30% 30%, rgba(108,99,255,.3), transparent);
+    }
+    .promo-panel .brand { position: relative; display: flex; align-items: center; gap: .75rem; }
+    .promo-panel .brand .logo {
+      width: 48px; height: 48px;
+      background: linear-gradient(135deg, var(--accent), #8b5cf6);
+      border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem;
+      box-shadow: 0 4px 20px rgba(108,99,255,.5);
+    }
+    .promo-panel .brand h1 { font-size: 1.5rem; font-weight: 800; letter-spacing: -.02em; }
+    .promo-panel .brand span { font-size: .75rem; color: var(--text-muted); }
+    .promo-content { position: relative; }
+    .promo-content h2 { font-size: 2rem; font-weight: 800; line-height: 1.2; margin-bottom: 1rem; }
+    .promo-content h2 .highlight {
+      background: linear-gradient(135deg, var(--accent), var(--cyan));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .promo-content p { color: var(--text-secondary); font-size: .9rem; line-height: 1.7; margin-bottom: 1.5rem; }
+    .promo-features { display: flex; flex-direction: column; gap: .65rem; }
+    .promo-feature {
+      display: flex; align-items: center; gap: .65rem;
+      font-size: .84rem; color: var(--text-secondary);
+    }
+    .feature-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--accent); flex-shrink: 0;
+      box-shadow: 0 0 8px var(--accent);
+    }
+    .promo-stats { position: relative; display: flex; gap: 1.5rem; }
+    .promo-stat .val { font-size: 1.6rem; font-weight: 800; color: var(--text-primary); font-family: 'Outfit',sans-serif; }
+    .promo-stat .lbl { font-size: .72rem; color: var(--text-muted); }
+
+    /* ─── Right Login Form ── */
+    .login-panel {
+      background: var(--bg-card);
+      padding: 3rem;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .login-panel h2 { font-size: 1.5rem; font-weight: 800; margin-bottom: .4rem; }
+    .login-panel .tagline { color: var(--text-muted); font-size: .875rem; margin-bottom: 1.75rem; }
+
+    /* ─── Role Tabs ── */
+    .role-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: .3rem; margin-bottom: 1.75rem; background: var(--bg-secondary); border-radius: var(--radius-md); padding: .3rem; }
+    .role-tab {
+      display: flex; flex-direction: column; align-items: center; gap: .2rem;
+      padding: .55rem .3rem;
+      border-radius: var(--radius-sm);
+      color: var(--text-muted);
+      font-size: .72rem; font-weight: 600;
+      cursor: pointer; transition: all var(--transition);
+      border: none; background: none; font-family: inherit;
+    }
+    .role-tab .icon { font-size: 1.1rem; }
+    .role-tab.active { background: var(--accent); color: #fff; box-shadow: 0 2px 10px rgba(108,99,255,.4); }
+    .role-tab:hover:not(.active) { background: var(--bg-card-hover); color: var(--text-primary); }
+
+    .demo-hint {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: .6rem .9rem;
+      font-size: .78rem;
+      color: var(--text-muted);
+      margin-bottom: 1.25rem;
+    }
+    .demo-hint strong { color: var(--accent); }
+
+    .login-form { display: flex; flex-direction: column; gap: 1rem; }
+    .login-form .form-group { gap: .4rem; }
+    .login-form label { font-size: .825rem; font-weight: 600; color: var(--text-secondary); }
+    #loginError {
+      color: var(--red); font-size: .8rem; background: #1c060640;
+      border: 1px solid var(--red); border-radius: var(--radius-sm);
+      padding: .5rem .75rem; display: none;
+    }
+
+    /* ─── Responsive ── */
+    @media (max-width: 700px) {
+      .login-wrapper { grid-template-columns: 1fr; }
+      .promo-panel   { display: none; }
+      .login-panel   { padding: 2rem; }
+      .role-tabs     { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="hero-bg"></div>
+  <div class="grid-overlay"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+
+  <div class="login-wrapper">
+    <!-- Promo Panel -->
+    <div class="promo-panel">
+      <div class="brand">
+        <div class="logo">🎓</div>
+        <div>
+          <h1>PlaceTrack</h1>
+          <span>Campus Placement Portal</span>
+        </div>
+      </div>
+      <div class="promo-content">
+        <h2>Your Career Starts<br/><span class="highlight">Right Here</span></h2>
+        <p>A unified platform connecting students, employers, and placement officers for a seamless campus recruitment experience.</p>
+        <div class="promo-features">
+          <div class="promo-feature"><span class="feature-dot"></span>Browse & apply for top company jobs</div>
+          <div class="promo-feature"><span class="feature-dot"></span>Track application status in real-time</div>
+          <div class="promo-feature"><span class="feature-dot"></span>Employers review & shortlist candidates</div>
+          <div class="promo-feature"><span class="feature-dot"></span>Officers generate placement reports</div>
+        </div>
+      </div>
+      <div class="promo-stats">
+        <div class="promo-stat"><div class="val">120+</div><div class="lbl">Companies</div></div>
+        <div class="promo-stat"><div class="val">3.2k</div><div class="lbl">Students</div></div>
+        <div class="promo-stat"><div class="val">89%</div><div class="lbl">Placed</div></div>
+      </div>
+    </div>
+
+    <!-- Login Panel -->
+    <div class="login-panel">
+      <h2>Welcome back 👋</h2>
+      <p class="tagline">Login to your account to continue</p>
+
+      <!-- Role Tabs -->
+      <div class="role-tabs" id="roleTabs">
+        <button class="role-tab active" data-role="student"  data-email="arjun@college.edu"   data-pass="student1"><span class="icon">🎓</span>Student</button>
+        <button class="role-tab"        data-role="employer" data-email="hr@technova.com"      data-pass="employer1"><span class="icon">🏢</span>Employer</button>
+        <button class="role-tab"        data-role="officer"  data-email="officer@college.edu"  data-pass="officer1"><span class="icon">📋</span>Officer</button>
+        <button class="role-tab"        data-role="admin"    data-email="admin@place.io"       data-pass="admin123"><span class="icon">⚙️</span>Admin</button>
+      </div>
+
+      <div class="demo-hint" id="demoHint">
+        Demo — <strong id="demoEmail">arjun@college.edu</strong> / <strong id="demoPass">student1</strong>
+      </div>
+
+      <form class="login-form" id="loginForm" novalidate>
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" placeholder="Enter your email" autocomplete="email" required />
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" placeholder="Enter your password" autocomplete="current-password" required />
+        </div>
+        <p id="loginError"></p>
+        <button type="submit" class="btn btn-primary btn-lg w-full" id="loginBtn">
+          Sign In →
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    const roleTabs   = document.querySelectorAll('.role-tab');
+    const emailInput = document.getElementById('email');
+    const passInput  = document.getElementById('password');
+    const loginError = document.getElementById('loginError');
+    const demoEmail  = document.getElementById('demoEmail');
+    const demoPass   = document.getElementById('demoPass');
+    const toast      = document.getElementById('toast');
+
+    // Pre-fill on role tab switch
+    roleTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        roleTabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        emailInput.value = tab.dataset.email;
+        passInput.value  = tab.dataset.pass;
+        demoEmail.textContent = tab.dataset.email;
+        demoPass.textContent  = tab.dataset.pass;
+        loginError.style.display = 'none';
+      });
+    });
+
+    // Pre-fill defaults
+    emailInput.value = 'arjun@college.edu';
+    passInput.value  = 'student1';
+
+    // Login form submit
+    document.getElementById('loginForm').addEventListener('submit', e => {
+      e.preventDefault();
+      loginError.style.display = 'none';
+      const btn = document.getElementById('loginBtn');
+      btn.textContent = 'Signing in…';
+      btn.disabled = true;
+
+      setTimeout(() => {
+        const result = PSAuth.login(emailInput.value.trim(), passInput.value.trim());
+        if (result.ok) {
+          showToast('Login successful! Redirecting…');
+          setTimeout(() => PSAuth.redirectAfterLogin(result.role), 800);
+        } else {
+          loginError.textContent = result.msg;
+          loginError.style.display = 'block';
+          btn.textContent = 'Sign In →';
+          btn.disabled = false;
+        }
+      }, 500);
+    });
+
+    function showToast(msg, isError = false) {
+      toast.textContent = msg;
+      toast.className = 'show' + (isError ? ' error' : '');
+      setTimeout(() => toast.className = '', 3000);
+    }
+
+    // If already logged in, redirect
+    const sess = PSAuth.getSession();
+    if (sess) PSAuth.redirectAfterLogin(sess.role);
+  </script>
+</body>
+</html>

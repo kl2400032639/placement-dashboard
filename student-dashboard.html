@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>Student Dashboard — PlaceTrack</title>
+    <link rel="stylesheet" href="styles/main.css" />
+    <link rel="stylesheet" href="styles/dashboard.css" />
+</head>
+
+<body>
+    <div id="toast"></div>
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <div class="brand-icon">🎓</div>
+                <div>
+                    <h2>PlaceTrack</h2><span>Student Portal</span>
+                </div>
+            </div>
+            <div class="sidebar-user">
+                <div class="avatar" id="sidebarAvatar">AS</div>
+                <div class="user-info">
+                    <div class="name" id="sidebarName">Arjun Sharma</div>
+                    <div class="role">Student</div>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section">Main</div>
+                <a href="#" class="active" data-section="jobs"><span class="nav-icon">💼</span>Job Listings</a>
+                <a href="#" data-section="applications"><span class="nav-icon">📄</span>My Applications</a>
+                <a href="#" data-section="profile"><span class="nav-icon">👤</span>My Profile</a>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="#" id="logoutBtn"><span class="nav-icon">🚪</span>Logout</a>
+            </div>
+        </aside>
+
+        <!-- Main -->
+        <div class="main-content">
+            <div class="top-bar">
+                <div>
+                    <h1 id="pageTitle">Job Listings</h1>
+                    <div class="subtitle" id="pageSubtitle">Explore available opportunities</div>
+                </div>
+                <div class="top-bar-right">
+                    <span class="badge badge-active" id="cgpaBadge">CGPA: 8.7</span>
+                </div>
+            </div>
+            <div class="page-content">
+
+                <!-- ── SECTION: Jobs ── -->
+                <section id="sec-jobs" class="fade-in">
+                    <div class="section-header">
+                        <h2>Available Jobs</h2>
+                        <div class="section-controls">
+                            <div class="search-bar">
+                                <span class="search-icon">🔍</span>
+                                <input type="text" id="jobSearch" placeholder="Search jobs…" style="width:200px" />
+                            </div>
+                            <select id="domainFilter" style="width:140px">
+                                <option value="">All Domains</option>
+                                <option value="Software">Software</option>
+                                <option value="AI/ML">AI/ML</option>
+                                <option value="Hardware">Hardware</option>
+                                <option value="Embedded">Embedded</option>
+                                <option value="Management">Management</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="jobs-grid" id="jobsList"></div>
+                </section>
+
+                <!-- ── SECTION: Applications ── -->
+                <section id="sec-applications" class="hidden">
+                    <div class="section-header">
+                        <h2>My Applications</h2>
+                        <div class="section-controls">
+                            <select id="statusFilter" style="width:150px">
+                                <option value="">All Statuses</option>
+                                <option value="Pending">Pending</option>
+                                <option value="Shortlisted">Shortlisted</option>
+                                <option value="Placed">Placed</option>
+                                <option value="Rejected">Rejected</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Company</th>
+                                        <th>Role</th>
+                                        <th>Package</th>
+                                        <th>Applied On</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="appTableBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ── SECTION: Profile ── -->
+                <section id="sec-profile" class="hidden">
+                    <div class="section-header">
+                        <h2>My Profile</h2>
+                    </div>
+                    <div class="card" id="profileCard" style="max-width:560px"></div>
+                </section>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Apply Modal -->
+    <div class="modal-bg" id="applyModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="applyModalTitle">Apply for Position</h3>
+                <button class="modal-close" id="closeApplyModal">✕</button>
+            </div>
+            <div id="applyJobDetails" style="margin-bottom:1rem"></div>
+            <div class="form-group" style="margin-bottom:1rem">
+                <label for="coverLetter">Cover Letter</label>
+                <textarea id="coverLetter" rows="5"
+                    placeholder="Briefly describe why you're a great fit for this role…"></textarea>
+            </div>
+            <div style="display:flex;gap:.75rem">
+                <button class="btn btn-secondary" id="cancelApply">Cancel</button>
+                <button class="btn btn-primary" id="submitApply">Submit Application</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/student.js"></script>
+</body>
+
+</html>

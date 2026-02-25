@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>Placement Officer Dashboard — PlaceTrack</title>
+    <link rel="stylesheet" href="styles/main.css" />
+    <link rel="stylesheet" href="styles/dashboard.css" />
+</head>
+
+<body>
+    <div id="toast"></div>
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <div class="brand-icon" style="background:linear-gradient(135deg,#10b981,#06b6d4)">📋</div>
+                <div>
+                    <h2>PlaceTrack</h2><span>Officer Portal</span>
+                </div>
+            </div>
+            <div class="sidebar-user">
+                <div class="avatar" style="background:linear-gradient(135deg,#10b981,#06b6d4)">KN</div>
+                <div class="user-info">
+                    <div class="name">Dr. Kavitha Nair</div>
+                    <div class="role">Placement Officer</div>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section">Overview</div>
+                <a href="#" class="active" data-section="overview"><span class="nav-icon">📊</span>Dashboard</a>
+                <div class="nav-section">Records</div>
+                <a href="#" data-section="placements"><span class="nav-icon">🏆</span>Placement Records</a>
+                <a href="#" data-section="pipeline"><span class="nav-icon">🔄</span>Application Pipeline</a>
+                <a href="#" data-section="analytics"><span class="nav-icon">📈</span>Analytics</a>
+                <a href="#" data-section="report"><span class="nav-icon">📥</span>Generate Report</a>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="#" id="logoutBtn"><span class="nav-icon">🚪</span>Logout</a>
+            </div>
+        </aside>
+
+        <!-- Main -->
+        <div class="main-content">
+            <div class="top-bar">
+                <div>
+                    <h1 id="pageTitle">Dashboard</h1>
+                    <div class="subtitle" id="pageSubtitle">Track and manage all placement activities</div>
+                </div>
+                <div class="top-bar-right">
+                    <button class="btn btn-primary btn-sm" id="exportCsvBtn">📥 Export CSV</button>
+                </div>
+            </div>
+            <div class="page-content">
+
+                <!-- ── SECTION: Overview ── -->
+                <section id="sec-overview" class="fade-in">
+                    <div class="stats-grid" id="officerStats"></div>
+                    <div class="section-header" style="margin-top:1rem">
+                        <h2>Placement Highlights</h2>
+                    </div>
+                    <div class="card">
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Student</th>
+                                        <th>Branch</th>
+                                        <th>Company</th>
+                                        <th>Role</th>
+                                        <th>Package</th>
+                                        <th>Date</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="highlightsBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ── SECTION: Placement Records ── -->
+                <section id="sec-placements" class="hidden">
+                    <div class="section-header">
+                        <h2>Placement Records</h2>
+                        <div class="section-controls">
+                            <div class="search-bar">
+                                <span class="search-icon">🔍</span>
+                                <input type="text" id="recordSearch" placeholder="Search students…"
+                                    style="width:180px" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Student</th>
+                                        <th>Branch</th>
+                                        <th>CGPA</th>
+                                        <th>Company</th>
+                                        <th>Role</th>
+                                        <th>Package</th>
+                                        <th>Date</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="placementRecordsBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ── SECTION: Pipeline ── -->
+                <section id="sec-pipeline" class="hidden">
+                    <div class="section-header">
+                        <h2>Application Pipeline</h2>
+                    </div>
+                    <div class="pipeline-grid" id="pipelineGrid"></div>
+                </section>
+
+                <!-- ── SECTION: Analytics ── -->
+                <section id="sec-analytics" class="hidden">
+                    <div class="section-header">
+                        <h2>Analytics & Insights</h2>
+                    </div>
+                    <div class="charts-grid">
+                        <div class="chart-card">
+                            <h3>📊 Placements by Domain</h3>
+                            <canvas id="domainChart" height="220"></canvas>
+                        </div>
+                        <div class="chart-card">
+                            <h3>🥧 Application Status Distribution</h3>
+                            <canvas id="statusChart" height="220"></canvas>
+                        </div>
+                    </div>
+                    <div class="charts-grid" style="margin-top:0">
+                        <div class="chart-card">
+                            <h3>📅 Monthly Application Trend</h3>
+                            <canvas id="trendChart" height="220"></canvas>
+                        </div>
+                        <div class="chart-card">
+                            <h3>🏢 Company-wise Placements</h3>
+                            <canvas id="companyChart" height="220"></canvas>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ── SECTION: Report ── -->
+                <section id="sec-report" class="hidden">
+                    <div class="section-header">
+                        <h2>Generate Placement Report</h2>
+                    </div>
+                    <div class="card" style="max-width:640px">
+                        <p style="color:var(--text-secondary);margin-bottom:1.5rem;font-size:.9rem">
+                            Generate a comprehensive CSV report of all placement records. The report includes student
+                            details, company information, package, application date, and status.
+                        </p>
+                        <div class="stats-grid" id="reportStats" style="grid-template-columns:repeat(2,1fr)"></div>
+                        <div style="margin-top:1.5rem;display:flex;gap:.75rem;flex-wrap:wrap">
+                            <button class="btn btn-primary" id="downloadCsv">📥 Download CSV Report</button>
+                            <button class="btn btn-secondary" id="printReport">🖨️ Print Report</button>
+                        </div>
+                    </div>
+                    <div class="card" id="reportPreview" style="margin-top:1.5rem">
+                        <div class="section-header">
+                            <h3>Preview (Placed Students)</h3>
+                        </div>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Student</th>
+                                        <th>Branch</th>
+                                        <th>Company</th>
+                                        <th>Role</th>
+                                        <th>Package</th>
+                                        <th>Date</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="reportTableBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/officer.js"></script>
+</body>
+
+</html>
